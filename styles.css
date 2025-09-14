@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #0c1426 0%, #1a2332 100%);
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.dashboard {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00d4ff;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.time {
+    font-size: 1.2rem;
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    height: calc((100vh - 120px) / 3);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 指标卡片 */
+.metric-card {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+}
+
+.metric-title {
+    font-size: 1rem;
+    color: #b0b0b0;
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00d4ff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    margin-bottom: 5px;
+}
+
+.metric-unit {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.metric-trend {
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* 趋势颜色通过JavaScript动态设置 */
+
+/* 图表卡片 */
+.chart-card {
+    flex: 2;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.card-header h3 {
+    color: #00d4ff;
+    font-size: 1.2rem;
+}
+
+.chart-container {
+    height: calc(100% - 60px);
+    position: relative;
+}
+
+/* 排行榜卡片 */
+.ranking-card {
+    flex: 1;
+}
+
+.ranking-list {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.ranking-item:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.ranking-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.ranking-number.top3 {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    color: #000;
+}
+
+.ranking-number.normal {
+    background: rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+}
+
+.ranking-city {
+    flex: 1;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+.ranking-value {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.ranking-value.warning {
+    color: #ff6b6b;
+}
+
+/* 数据表格卡片 */
+.data-card {
+    flex: 1.5;
+}
+
+.data-table {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table th {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+.data-table td {
+    color: #ffffff;
+}
+
+.status-online {
+    color: #00ff88;
+}
+
+.status-offline {
+    color: #ff6b6b;
+}
+
+.status-warning {
+    color: #ffaa00;
+}
+
+/* 预警卡片 */
+.alert-card {
+    flex: 1.5;
+}
+
+.alert-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+    border-color: #00d4ff;
+}
+
+.alert-list {
+    height: calc(100% - 80px);
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+.alert-item {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.alert-item:hover {
+    background: rgba(255, 107, 107, 0.2);
+    transform: translateX(5px);
+}
+
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.alert-level {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.alert-level.high {
+    background: #ff6b6b;
+    color: #fff;
+}
+
+.alert-level.medium {
+    background: #ffaa00;
+    color: #fff;
+}
+
+.alert-level.low {
+    background: #00ff88;
+    color: #000;
+}
+
+.alert-time {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+}
+
+.alert-title {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.alert-desc {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.5);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.7);
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.metric-value {
+    animation: pulse 2s infinite;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+/* 趋势样式 */
+.trend-up {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+}
+
+.trend-down {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+}
+
+/* 数据更新闪烁效果 */
+@keyframes dataUpdate {
+    0% { background: rgba(0, 212, 255, 0.3); }
+    50% { background: rgba(0, 212, 255, 0.1); }
+    100% { background: rgba(0, 212, 255, 0.05); }
+}
+
+.data-updated {
+    animation: dataUpdate 1s ease-in-out;
+}
+
+/* 边框发光效果 */
+.card:hover {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* 表格行悬停效果 */
+.data-table tr:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+/* 加载动画 */
+@keyframes loading {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    border-top: 2px solid #00d4ff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: loading 1s linear infinite;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-indicator.online {
+    background: #00ff88;
+    box-shadow: 0 0 5px #00ff88;
+}
+
+.status-indicator.warning {
+    background: #ffaa00;
+    box-shadow: 0 0 5px #ffaa00;
+}
+
+.status-indicator.offline {
+    background: #ff6b6b;
+    box-shadow: 0 0 5px #ff6b6b;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .metric-value {
+        font-size: 2rem;
+    }
+    
+    .row {
+        height: auto;
+        min-height: 200px;
+    }
+    
+    .row {
+        flex-direction: column;
+    }
+    
+    .card {
+        margin-bottom: 15px;
+    }
+}

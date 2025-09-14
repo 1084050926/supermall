@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东省数据中心能耗监控大屏</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1>广东省数据中心能耗监控大屏</h1>
+            <div class="time" id="currentTime"></div>
+        </header>
+        
+        <div class="main-content">
+            <!-- 第一行：全网概览指标 -->
+            <div class="row">
+                <div class="card metric-card">
+                    <div class="metric-title">全网PUE</div>
+                    <div class="metric-value" id="totalPUE">1.45</div>
+                    <div class="metric-trend">↓ 0.02</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-title">总市电负载</div>
+                    <div class="metric-value" id="totalPower">2,847</div>
+                    <div class="metric-unit">kW</div>
+                    <div class="metric-trend">↑ 5.2%</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-title">IT用电负载</div>
+                    <div class="metric-value" id="itPower">1,956</div>
+                    <div class="metric-unit">kW</div>
+                    <div class="metric-trend">↑ 3.8%</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-title">其他负载</div>
+                    <div class="metric-value" id="otherPower">891</div>
+                    <div class="metric-unit">kW</div>
+                    <div class="metric-trend">↑ 8.1%</div>
+                </div>
+            </div>
+            
+            <!-- 第二行：PUE曲线图和站点排行 -->
+            <div class="row">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>全网近24小时PUE曲线</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pueChart"></canvas>
+                    </div>
+                </div>
+                <div class="card ranking-card">
+                    <div class="card-header">
+                        <h3>站点PUE排行</h3>
+                    </div>
+                    <div class="ranking-list" id="pueRanking"></div>
+                </div>
+            </div>
+            
+            <!-- 第三行：数据接入明细和预警事件 -->
+            <div class="row">
+                <div class="card data-card">
+                    <div class="card-header">
+                        <h3>数据接入明细</h3>
+                    </div>
+                    <div class="data-table" id="dataDetails"></div>
+                </div>
+                <div class="card alert-card">
+                    <div class="card-header">
+                        <h3>预警事件</h3>
+                        <div class="alert-tabs">
+                            <button class="tab-btn active" onclick="switchTab('pue')">PUE分析预警</button>
+                            <button class="tab-btn" onclick="switchTab('audit')">IT用电稽核预警</button>
+                        </div>
+                    </div>
+                    <div class="alert-list" id="alertList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
